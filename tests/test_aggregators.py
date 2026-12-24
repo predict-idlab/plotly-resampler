@@ -337,6 +337,17 @@ def test_funcAggregator_no_x():
         fa.aggregate(y, n_out=n_out)
 
 
+def test_funcAggregator_x_includes_last_sample():
+    # the last sample should end up in the last bin, just as when no x is passed
+    y = np.arange(10, dtype="float")
+    y[-1] = 100
+    fa = FuncAggregator(np.max)
+    for x in [np.arange(10), pd.date_range("1/1/2020", periods=10, freq="1s").values]:
+        _, y_agg = fa.aggregate(x, y, n_out=2)
+        assert y_agg.tolist() == [4, 100]
+    assert fa.aggregate(y, n_out=2)[1].tolist() == [4, 100]
+
+
 @pytest.mark.parametrize(
     "series",
     [

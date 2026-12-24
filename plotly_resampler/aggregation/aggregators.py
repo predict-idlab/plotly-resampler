@@ -357,6 +357,8 @@ class FuncAggregator(DataAggregator):
             # Thanks to `linspace`, the data is evenly distributed over the index-range
             # The searchsorted function returns the index positions
             idxs = np.searchsorted(x, np.linspace(x[0], x[-1], n_out + 1))
+            # the last bin is closed on the right, so that it holds the last sample
+            idxs[-1] = len(x)
 
         y_agg = np.array(
             [
