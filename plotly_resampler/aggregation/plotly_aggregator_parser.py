@@ -199,11 +199,7 @@ class PlotlyAggregatorParser:
             if isinstance(hf_trace_data["x"], pd.RangeIndex):
                 # we avoid slicing the default pd.RangeIndex (as this is not an
                 # in-memory array) - this proves to be faster than slicing the index.
-                agg_x = (
-                    start_idx
-                    + hf_trace_data["x"].start
-                    + indices.astype(hf_trace_data["x"].dtype) * hf_trace_data["x"].step
-                )
+                agg_x = hf_x.start + indices.astype(hf_x.dtype) * hf_x.step
             else:
                 agg_x = hf_x[indices]
             agg_y = hf_y[indices]
@@ -217,11 +213,7 @@ class PlotlyAggregatorParser:
             if isinstance(hf_trace_data["x"], pd.RangeIndex):
                 # we avoid slicing the default pd.RangeIndex (as this is not an
                 # in-memory array) - this proves to be faster than slicing the index.
-                agg_x = (
-                    start_idx
-                    + hf_trace_data["x"].start
-                    + agg_x * hf_trace_data["x"].step
-                )
+                agg_x = hf_x.start + agg_x * hf_x.step
             # The indices are just the range of the aggregated data
             indices = np.arange(len(agg_x))
         else:
